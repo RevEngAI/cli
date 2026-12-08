@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.0.1](https://github.com/RevEngAI/cli/compare/v1.0.0...v1.0.1) (2026-12-08)
+
+
+### Bug Fixes
+
+* **ENG-4883:** build release binaries in a matrix on GitHub-hosted runners ([#4](https://github.com/RevEngAI/cli/issues/4)) ([fafa9b4](https://github.com/RevEngAI/cli/commit/fafa9b40bb49e6a121093b21a3413d89dba634ab))
+
 ## 1.0.0 (2026-12-08)
 
 
