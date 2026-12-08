@@ -4,22 +4,26 @@
 
 ## Install
 
+Linux and macOS:
+
 ```sh
 curl -fsSL https://raw.githubusercontent.com/RevEngAI/cli/main/install.sh | bash
 ```
 
-Installs the latest release for Linux or macOS (x86_64, arm64) into `/usr/local/bin`, or `~/.local/bin` if that is not writable. Go is not required.
+Windows (PowerShell):
 
-| Variable | Effect |
-|---|---|
-| `REVENG_VERSION` | Release tag to install, e.g. `v0.2.0`. Default: latest. |
-| `REVENG_INSTALL_DIR` | Install directory. |
-
-```sh
-curl -fsSL https://raw.githubusercontent.com/RevEngAI/cli/main/install.sh | REVENG_VERSION=v0.2.0 bash
+```powershell
+irm https://raw.githubusercontent.com/RevEngAI/cli/main/install.ps1 | iex
 ```
 
-Binaries for Linux, macOS and Windows (amd64, arm64) are attached to each [release](https://github.com/RevEngAI/cli/releases). On Windows, download `reveng_windows_<arch>.zip` and put `reveng.exe` on your `PATH`.
+Installs the latest release (amd64 or arm64). Go is not required.
+
+| OS | Default install directory |
+|---|---|
+| Linux, macOS | `/usr/local/bin`, or `~/.local/bin` if not writable |
+| Windows | `%LOCALAPPDATA%\Programs\reveng`, added to your user `PATH` |
+
+Set `REVENG_INSTALL_DIR` to install elsewhere. `install.sh` also works in Git Bash on Windows, installing to `~/bin`. Binaries are also attached to each [release](https://github.com/RevEngAI/cli/releases).
 
 ## Log in
 
@@ -81,4 +85,4 @@ Releases are cut by [release-please](https://github.com/googleapis/release-pleas
 
 1. Merging to `main` opens or updates a release PR with the next version and changelog.
 2. Merging the release PR tags `vX.Y.Z`, publishes the GitHub release, and attaches binaries built by `scripts/build-release.sh`. To rebuild an existing release's binaries, run the **Release** workflow manually with its tag.
-3. `install.sh` installs the latest release from then on.
+3. `install.sh` and `install.ps1` install the latest release from then on.
