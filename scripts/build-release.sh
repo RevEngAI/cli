@@ -1,28 +1,29 @@
 #!/usr/bin/env bash
-# Usage: build-release.sh <version> <output dir>
+# Usage: build-release.sh <version> <goos> <goarch> <output dir>
 # Asset names carry no version so install.sh can use GitHub's releases/latest/download redirect.
 set -euo pipefail
 
 version=$1
-output=$2
-targets=(linux/amd64 linux/arm64 darwin/amd64 darwin/arm64)
+goos=$2
+goarch=$3
+output=$4
 
-rm -rf "$output"
-mkdir -p "$output"
+binary=reveng
+[ "$goos" = windows ] && binary=reveng.exe
+
 staging=$(mktemp -d)
 trap 'rm -rf "$staging"' EXIT
+mkdir -p "$output"
 
-for target in "${targets[@]}"; do
-  os=${target%/*}
-  arch=${target#*/}
-  mkdir -p "$staging/$os-$arch"
-  CGO_ENABLED=0 GOOS=$os GOARCH=$arch go build \
-    -trimpath \
-    -ldflags "-s -w -X github.com/RevEngAI/cli/internal/cli.version=$version" \
-    -o "$staging/$os-$arch/reveng" \
-    ./cmd/reveng
-  tar -czf "$output/reveng_${os}_${arch}.tar.gz" -C "$staging/$os-$arch" reveng
-done
+CGO_ENABLED=0 GOOS=$goos GOARCH=$goarch go build \
+  -trimpath \
+  -ldflags "-s -w -X github.com/RevEngAI/cli/internal/cli.version=$version" \
+  -o "$staging/$binary" \
+  ./cmd/reveng
 
-(cd "$output" && if command -v sha256sum >/dev/null; then sha256sum ./*.tar.gz; else shasum -a 256 ./*.tar.gz; fi) |
-  sed 's| \./| |' >"$output/checksums.txt"
+if [ "$goos" = windows ]; then
+  (cd "$staging" && zip -q "reveng_${goos}_${goarch}.zip" "$binary")
+  mv "$staging/reveng_${goos}_${goarch}.zip" "$output/"
+else
+  tar -czf "$output/reveng_${goos}_${goarch}.tar.gz" -C "$staging" "$binary"
+fi
