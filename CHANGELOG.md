@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.1.0](https://github.com/RevEngAI/cli/compare/v1.0.1...v1.1.0) (2026-12-08)
+
+
+### Features
+
+* **ENG-4883:** install latest release only and support Windows ([#6](https://github.com/RevEngAI/cli/issues/6)) ([7602ec0](https://github.com/RevEngAI/cli/commit/7602ec0a0fddcf4f9aa29390b4c12af8a1ed5de8))
+
 ## [1.0.1](https://github.com/RevEngAI/cli/compare/v1.0.0...v1.0.1) (2026-12-08)
 
 
