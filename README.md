@@ -19,7 +19,7 @@ Installs the latest release for Linux or macOS (x86_64, arm64) into `/usr/local/
 curl -fsSL https://raw.githubusercontent.com/RevEngAI/cli/main/install.sh | REVENG_VERSION=v0.2.0 bash
 ```
 
-Binaries are also attached to each [release](https://github.com/RevEngAI/cli/releases).
+Binaries for Linux, macOS and Windows (amd64, arm64) are attached to each [release](https://github.com/RevEngAI/cli/releases). On Windows, download `reveng_windows_<arch>.zip` and put `reveng.exe` on your `PATH`.
 
 ## Log in
 
@@ -80,5 +80,5 @@ go run ./cmd/reveng --help
 Releases are cut by [release-please](https://github.com/googleapis/release-please) from [Conventional Commits](https://www.conventionalcommits.org/) on `main`:
 
 1. Merging to `main` opens or updates a release PR with the next version and changelog.
-2. Merging the release PR tags `vX.Y.Z`, publishes the GitHub release, and attaches binaries built by `scripts/build-release.sh`.
+2. Merging the release PR tags `vX.Y.Z`, publishes the GitHub release, and attaches binaries built by `scripts/build-release.sh`. To rebuild an existing release's binaries, run the **Release** workflow manually with its tag.
 3. `install.sh` installs the latest release from then on.
